@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIPBOOK CONTENT HELP</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Mukta+Malar:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+:root {
+    --primary-color: #1e293b;
+    --accent-color: #3b82f6;
+    --bunny-color: #9b59b6;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+}
+
+/* ── Title glow keyframe ── */
+@keyframes yellowGlow {
+    0%   { text-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 0 0px rgba(250,204,21,0); }
+    50%  { text-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 0 28px rgba(250,204,21,0.55), 0 0 60px rgba(250,204,21,0.2); }
+    100% { text-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 0 0px rgba(250,204,21,0); }
+}
+
+/* ── Button shine sweep ── */
+@keyframes shineSweep {
+    0%   { left: -80%; }
+    100% { left: 130%;  }
+}
+
+body {
+    font-family: 'Poppins', 'Mukta Malar', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0; padding: 20px;
+    display: flex; justify-content: center;
+}
+.container { max-width: 1200px; width: 100%; position: relative; }
+
+.logo-container { text-align: center; margin-bottom: 10px; }
+.main-logo {
+    max-width: 60px; height: auto;
+    filter: drop-shadow(0 0 10px rgba(59,130,246,0.5));
+}
+
+.header { text-align: center; margin-bottom: 40px; }
+.header h1 {
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    animation: yellowGlow 3s ease-in-out infinite;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 22px 22px 20px 22px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+}
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+.card h2 {
+    font-size: 1rem; color: #fff; margin: 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 13px;
+    display: flex; align-items: center; gap: 9px;
+}
+.card h2 i { color: var(--accent-color); font-size: 1rem; }
+
+.content-box {
+    font-size: 0.82rem; color: var(--text-muted);
+    margin: 13px 0 16px 0;
+    background: #0f172a;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border-left: 4px solid var(--accent-color);
+    min-height: 42px; flex: 1; line-height: 1.5;
+}
+
+/* ── Button base ── */
+.btn {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 91%;
+    margin-top: auto;
+    font-family: 'Poppins', 'Mukta Malar', sans-serif;
+    font-size: 13.5px;
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.btn i { font-size: 13px; transition: transform 0.25s ease; }
+
+/* shine pseudo-element */
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.28) 50%, transparent 100%);
+    transform: skewX(-20deg);
+    opacity: 0;
+    transition: opacity 0.1s;
+}
+
+/* hover: lift + glow + shine + icon nudge */
+.btn:hover {
+    transform: translateY(-3px) scale(1.025);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    filter: brightness(1.18);
+}
+.btn:hover::after {
+    opacity: 1;
+    animation: shineSweep 0.55s ease forwards;
+}
+.btn:hover i {
+    transform: scale(1.2) rotate(-8deg);
+}
+
+/* active press */
+.btn:active {
+    transform: translateY(0px) scale(0.98);
+    filter: brightness(0.95);
+    box-shadow: none;
+}
+
+.top-right-btn {
+    position: absolute; top: 0; right: 0;
+    background-color: #334155; color: white; padding: 10px 20px;
+    border-radius: 8px; text-decoration: none; font-size: 14px;
+    font-weight: 600; display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border-color); transition: 0.3s; z-index: 100;
+}
+.top-right-btn:hover { background-color: var(--accent-color); transform: translateY(-2px); }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <a href="https://ripbook.github.io/contentHelpV2" class="top-right-btn">
+        <i class="fas fa-arrow-left"></i> Switch to Version 2.0
+    </a>
+
+    <div class="logo-container">
+        <img src="https://ripbook.github.io/contentHelp/ripbook_logo.png" alt="RIPBOOK Logo" class="main-logo">
+    </div>
+
+    <div class="header"><h1>RIPBOOK CONTENT HELP</h1></div>
+
+    <div class="grid">
+
+        <a href="copy-texts.html" class="card">
+            <h2><i class="fas fa-file-alt"></i> Obituary & Live Text</h2>
+            <div class="content-box">Copy ready-made Tamil content — obituary end text and live streaming announcement.</div>
+            <div class="btn"><i class="far fa-copy"></i> Copy Texts</div>
+        </a>
+
+        <a href="thumbnail.html" class="card">
+            <h2><i class="fas fa-paintbrush"></i> Create Thumbnail</h2>
+            <div class="content-box">You can create the thumbnail for a YouTube live stream here.</div>
+            <div class="btn" style="background-color:#f39c12;"><i class="fas fa-magic"></i> Thumbnail Editor</div>
+        </a>
+
+        <a href="photo-crop.html" class="card">
+            <h2><i class="fas fa-crop-alt"></i> Photo Crop & WM</h2>
+            <div class="content-box">Obituary memorial page watermark cropper (246x266).</div>
+            <div class="btn" style="background-color:#2ecc71;"><i class="fas fa-expand"></i> Photo Cropper</div>
+        </a>
+
+        <a href="converters.html" class="card">
+            <h2><i class="fab fa-youtube"></i> Link Converters</h2>
+            <div class="content-box">Convert YouTube /live/ links and Bunny .m3u8 links to standard formats.</div>
+            <div class="btn" style="background-color:#e74c3c;"><i class="fas fa-sync"></i> Open Converters</div>
+        </a>
+
+        <a href="price-details.html" class="card">
+            <h2><i class="fas fa-tags"></i> Price Details</h2>
+            <div class="content-box">View and copy RIPBOOK service pricing packages.</div>
+            <div class="btn" style="background-color:#8e44ad;"><i class="fas fa-external-link-alt"></i> Open Price List</div>
+        </a>
+
+        <a href="important-links.html" class="card">
+            <h2><i class="fas fa-link"></i> Important Links</h2>
+            <div class="content-box">Quick access to all important RIPBOOK links and resources.</div>
+            <div class="btn" style="background-color:#16a085;"><i class="fas fa-external-link-alt"></i> View Links</div>
+        </a>
+
+    </div>
+
+    <div style="display:flex; justify-content:center; margin-top:20px;">
+        <a href="time-converter.html" class="card" style="max-width:380px; width:100%;">
+            <h2><i class="fas fa-clock"></i> Time Converter</h2>
+            <div class="content-box">Convert time zones and formats quickly for scheduling and coordination.</div>
+            <div class="btn" style="background-color:#e67e22;"><i class="fas fa-exchange-alt"></i> Open Converter</div>
+        </a>
+    </div>
+</div>
+</body>
+</html>
